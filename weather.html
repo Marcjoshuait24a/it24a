@@ -73,6 +73,27 @@
 <script>
   let map;
   let marker;
+
+  function initMap(lat, lon) {
+    if (!map) {
+      map = L.map("map").setView([lat, lon], 10);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+
+      map.on("click", function (e) {
+        const clickedLat = e.latlng.lat;
+        const clickedLon = e.latlng.lng;
+        updateMarker(clickedLat, clickedLon);
+        getWeatherByCoords(clickedLat, clickedLon);
+      });
+    } else {
+      map.setView([lat, lon], 10);
+    }
+
+    updateMarker(lat, lon);
+  }
 </script>
 
 </body>
