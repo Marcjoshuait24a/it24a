@@ -33,12 +33,20 @@
       gap: 10px;
       margin-top: 15px;
     }
-    .forecast-card {
+   .forecast-card {
       border: 1px solid #ddd;
       border-radius: 5px;
       padding: 10px;
       text-align: center;
       background: #f9f9f9;
+    }
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      #map, .weather-info {
+        width: 100%;
+      }
     }
   </style>
 </head>
